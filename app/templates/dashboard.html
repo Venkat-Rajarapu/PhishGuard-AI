@@ -1,0 +1,669 @@
+{% extends "base.html" %}
+
+{% block title %}Security Overview | PhishGuard AI{% endblock %}
+
+{% block page_heading %}Security Overview{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================
+     WELCOME SECTION
+===================================== -->
+
+<section class="dash-hero">
+
+    <div class="dash-hero-content">
+
+        <div class="dash-live-status">
+            <span class="dash-live-dot"></span>
+            SECURITY MONITORING CENTER
+        </div>
+
+        <h1>
+            Security Intelligence
+            <span>Dashboard</span>
+        </h1>
+
+        <p>
+            Monitor phishing activity, analyze website classifications
+            and understand potential threats across your scanned URLs.
+        </p>
+
+        <div class="dash-hero-actions">
+
+            <a href="/scanner" class="dash-primary-btn">
+                <span>＋</span>
+                Scan a Website
+            </a>
+
+            <a href="/history" class="dash-secondary-btn">
+                View Scan History →
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="dash-hero-visual">
+
+        <div class="dash-orbit dash-orbit-one"></div>
+        <div class="dash-orbit dash-orbit-two"></div>
+
+        <div class="dash-shield-core">
+
+            <svg viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M32 5L54 14V29C54 43 45 54 32 60C19 54 10 43 10 29V14L32 5Z"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                />
+
+                <path
+                    d="M21 32L28 39L43 24"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+
+            <span>AI</span>
+
+        </div>
+
+        <div class="dash-floating-node dash-node-one">URL</div>
+        <div class="dash-floating-node dash-node-two">ML</div>
+        <div class="dash-floating-node dash-node-three">SEC</div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     KPI STATISTICS
+===================================== -->
+
+<section class="dash-section">
+
+    <div class="dash-section-heading">
+
+        <div>
+            <span class="dash-eyebrow">PLATFORM STATISTICS</span>
+            <h2>Security at a glance</h2>
+            <p>Overview of all recorded website scans.</p>
+        </div>
+
+        <span class="dash-data-status">
+            <span></span>
+            DATABASE ANALYTICS
+        </span>
+
+    </div>
+
+
+    <div class="dash-kpi-grid">
+
+
+        <!-- TOTAL SCANS -->
+
+        <article class="dash-kpi-card">
+
+            <div class="dash-kpi-top">
+
+                <div class="dash-kpi-icon icon-blue">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19V5M4 19H21M7 15L11 11L14 14L20 7"/>
+                    </svg>
+
+                </div>
+
+                <span class="dash-kpi-category">SCAN ACTIVITY</span>
+
+            </div>
+
+            <div class="dash-kpi-number" id="totalScans">
+                {{ total_scans }}
+            </div>
+
+            <h3>Total Scans</h3>
+
+            <p>All recorded website analyses</p>
+
+            <div class="dash-kpi-footer">
+                <span>01</span>
+                <span>Overall activity</span>
+            </div>
+
+        </article>
+
+
+        <!-- PHISHING -->
+
+        <article class="dash-kpi-card">
+
+            <div class="dash-kpi-top">
+
+                <div class="dash-kpi-icon icon-red">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L22 20H2L12 3Z"/>
+                        <path d="M12 9V13M12 16V16.1"/>
+                    </svg>
+
+                </div>
+
+                <span class="dash-kpi-category">THREAT DETECTION</span>
+
+            </div>
+
+            <div class="dash-kpi-number" id="phishingScans">
+                {{ phishing_count }}
+            </div>
+
+            <h3>Phishing Detected</h3>
+
+            <p>URLs classified as phishing</p>
+
+            <div class="dash-kpi-footer">
+                <span>02</span>
+                <span>Threat classifications</span>
+            </div>
+
+        </article>
+
+
+        <!-- LEGITIMATE -->
+
+        <article class="dash-kpi-card">
+
+            <div class="dash-kpi-top">
+
+                <div class="dash-kpi-icon icon-green">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 6L9 17L4 12"/>
+                    </svg>
+
+                </div>
+
+                <span class="dash-kpi-category">CLASSIFICATION</span>
+
+            </div>
+
+            <div class="dash-kpi-number" id="legitimateScans">
+                {{ legitimate_count }}
+            </div>
+
+            <h3>Legitimate URLs</h3>
+
+            <p>URLs classified as legitimate</p>
+
+            <div class="dash-kpi-footer">
+                <span>03</span>
+                <span>Legitimate classifications</span>
+            </div>
+
+        </article>
+
+
+        <!-- DETECTION RATE -->
+
+        <article class="dash-kpi-card">
+
+            <div class="dash-kpi-top">
+
+                <div class="dash-kpi-icon icon-purple">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7V12L16 14"/>
+                    </svg>
+
+                </div>
+
+                <span class="dash-kpi-category">THREAT RATIO</span>
+
+            </div>
+
+            <div class="dash-kpi-number" id="detectionRate">
+                0.00%
+            </div>
+
+            <h3>Detection Rate</h3>
+
+            <p>Share of scans classified as phishing</p>
+
+            <div class="dash-kpi-footer">
+                <span>04</span>
+                <span>Classification percentage</span>
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     THREAT ANALYTICS
+===================================== -->
+
+<section class="dash-section">
+
+    <div class="dash-section-heading">
+
+        <div>
+            <span class="dash-eyebrow">THREAT INTELLIGENCE</span>
+            <h2>Analytics & Risk Distribution</h2>
+            <p>Understand classification patterns and risk categories.</p>
+        </div>
+
+    </div>
+
+
+    <div class="dash-analytics-grid">
+
+
+        <!-- CLASSIFICATION CHART -->
+
+        <article class="dash-panel">
+
+            <div class="dash-panel-header">
+
+                <div>
+                    <h3>Classification Overview</h3>
+                    <p>Phishing versus legitimate URLs</p>
+                </div>
+
+                <span class="dash-panel-tag">
+                    DISTRIBUTION
+                </span>
+
+            </div>
+
+
+            <div class="dash-doughnut-layout">
+
+                <div class="dash-doughnut-container">
+                    <canvas id="classificationChart"></canvas>
+
+                    <div class="dash-chart-center">
+                        <strong id="classificationTotal">0</strong>
+                        <span>TOTAL SCANS</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="dash-chart-legend">
+
+                <div>
+                    <span class="legend-color phishing-color"></span>
+
+                    <span>Phishing</span>
+
+                    <strong id="chartPhishingCount">0</strong>
+                </div>
+
+                <div>
+                    <span class="legend-color legitimate-color"></span>
+
+                    <span>Legitimate</span>
+
+                    <strong id="chartLegitimateCount">0</strong>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- RISK DISTRIBUTION -->
+
+        <article class="dash-panel">
+
+            <div class="dash-panel-header">
+
+                <div>
+                    <h3>Risk Distribution</h3>
+                    <p>Classification of recorded risk levels</p>
+                </div>
+
+                <span class="dash-panel-tag">
+                    RISK ANALYSIS
+                </span>
+
+            </div>
+
+
+            <div class="dash-risk-chart-container">
+                <canvas id="riskChart"></canvas>
+            </div>
+
+
+            <div class="dash-risk-summary">
+
+                <div>
+                    <span class="risk-summary-dot low-dot"></span>
+                    <span>Low</span>
+                    <strong id="riskLow">0</strong>
+                </div>
+
+                <div>
+                    <span class="risk-summary-dot moderate-dot"></span>
+                    <span>Moderate</span>
+                    <strong id="riskModerate">0</strong>
+                </div>
+
+                <div>
+                    <span class="risk-summary-dot high-dot"></span>
+                    <span>High</span>
+                    <strong id="riskHigh">0</strong>
+                </div>
+
+                <div>
+                    <span class="risk-summary-dot critical-dot"></span>
+                    <span>Critical</span>
+                    <strong id="riskCritical">0</strong>
+                </div>
+
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SECURITY INSIGHTS
+===================================== -->
+
+<section class="dash-section">
+
+    <div class="dash-section-heading">
+
+        <div>
+            <span class="dash-eyebrow">INTELLIGENCE SUMMARY</span>
+            <h2>Security Insights</h2>
+            <p>Observations calculated from your recorded scan data.</p>
+        </div>
+
+    </div>
+
+
+    <div class="dash-insights-grid">
+
+        <article class="dash-insight-card">
+
+            <div class="dash-insight-icon insight-blue">◎</div>
+
+            <div>
+                <span>DOMINANT CLASSIFICATION</span>
+                <h3 id="dominantClassification">Awaiting data</h3>
+                <p id="dominantDescription">
+                    Classification information will appear here.
+                </p>
+            </div>
+
+        </article>
+
+
+        <article class="dash-insight-card">
+
+            <div class="dash-insight-icon insight-red">⚠</div>
+
+            <div>
+                <span>HIGH-RISK SCANS</span>
+                <h3 id="highRiskInsight">0</h3>
+                <p id="highRiskDescription">
+                    Recorded high and critical risk scans.
+                </p>
+            </div>
+
+        </article>
+
+
+        <article class="dash-insight-card">
+
+            <div class="dash-insight-icon insight-green">↗</div>
+
+            <div>
+                <span>DATABASE ACTIVITY</span>
+                <h3 id="activityInsight">0</h3>
+                <p>
+                    Total website analysis records.
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     RECENT SCAN ACTIVITY
+===================================== -->
+
+<section class="dash-section">
+
+    <article class="dash-panel dash-activity-panel">
+
+
+        <div class="dash-panel-header dash-activity-heading">
+
+            <div>
+                <span class="dash-eyebrow">ACTIVITY MONITOR</span>
+                <h2>Recent Scan Activity</h2>
+                <p>Latest website analysis records from the database.</p>
+            </div>
+
+            <a href="/history" class="dash-view-all">
+                View all history →
+            </a>
+
+        </div>
+
+
+        <div class="dash-table-toolbar">
+
+            <div class="dash-table-search">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="M16 16L21 21"/>
+                </svg>
+
+                <input
+                    type="search"
+                    id="dashboardSearch"
+                    placeholder="Search scanned URLs..."
+                    aria-label="Search recent scans"
+                >
+
+            </div>
+
+            <span class="dash-record-count" id="recordCount">
+                0 records
+            </span>
+
+        </div>
+
+
+        <div class="dash-table-container">
+
+            <table class="dash-table">
+
+                <thead>
+
+                    <tr>
+                        <th>WEBSITE</th>
+                        <th>CLASSIFICATION</th>
+                        <th>PHISHING SCORE</th>
+                        <th>RISK LEVEL</th>
+                        <th>SCAN ID</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="recentScansBody">
+
+                    <tr>
+                        <td colspan="5" class="dash-empty-state">
+                            Loading scan activity...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="dash-table-footer">
+
+            <span>
+                Displaying the latest available scan records.
+            </span>
+
+            <a href="/history">
+                Open complete history →
+            </a>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- =====================================
+     MODEL INTELLIGENCE
+===================================== -->
+
+<section class="dash-section">
+
+    <div class="dash-section-heading">
+
+        <div>
+            <span class="dash-eyebrow">MACHINE LEARNING</span>
+            <h2>Detection Intelligence</h2>
+            <p>Technical overview of the phishing detection system.</p>
+        </div>
+
+        <a href="/about" class="dash-view-all">
+            Learn about platform →
+        </a>
+
+    </div>
+
+
+    <div class="dash-model-grid">
+
+
+        <article class="dash-model-card">
+
+            <div class="dash-model-icon">AI</div>
+
+            <div>
+                <span>CLASSIFICATION ENGINE</span>
+                <h3>XGBoost</h3>
+                <p>Machine learning classifier</p>
+            </div>
+
+        </article>
+
+
+        <article class="dash-model-card">
+
+            <div class="dash-model-icon">08</div>
+
+            <div>
+                <span>LIVE INPUT FEATURES</span>
+                <h3>8 Features</h3>
+                <p>URL-derived characteristics</p>
+            </div>
+
+        </article>
+
+
+        <article class="dash-model-card">
+
+            <div class="dash-model-icon">URL</div>
+
+            <div>
+                <span>ANALYSIS TYPE</span>
+                <h3>URL Analysis</h3>
+                <p>Feature-based classification</p>
+            </div>
+
+        </article>
+
+
+        <article class="dash-model-card">
+
+            <div class="dash-model-icon">DB</div>
+
+            <div>
+                <span>SCAN PERSISTENCE</span>
+                <h3>SQLite</h3>
+                <p>Recorded scan history</p>
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SECURITY DISCLAIMER
+===================================== -->
+
+<section class="dash-disclaimer">
+
+    <div class="dash-disclaimer-icon">ⓘ</div>
+
+    <div>
+        <strong>Security Notice</strong>
+
+        <p>
+            PhishGuard AI provides experimental machine learning
+            predictions based on extracted URL characteristics.
+            A legitimate classification does not guarantee that
+            a website is safe. Always verify suspicious links
+            before sharing credentials or sensitive information.
+        </p>
+    </div>
+
+</section>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

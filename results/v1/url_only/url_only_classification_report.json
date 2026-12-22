@@ -1,0 +1,27 @@
+{
+    "Legitimate Website": {
+        "precision": 0.8008752735229759,
+        "recall": 0.6606498194945848,
+        "f1-score": 0.7240356083086054,
+        "support": 554.0
+    },
+    "Phishing Website": {
+        "precision": 0.7267441860465116,
+        "recall": 0.8460236886632826,
+        "f1-score": 0.7818608287724785,
+        "support": 591.0
+    },
+    "accuracy": 0.7563318777292577,
+    "macro avg": {
+        "precision": 0.7638097297847437,
+        "recall": 0.7533367540789337,
+        "f1-score": 0.752948218540542,
+        "support": 1145.0
+    },
+    "weighted avg": {
+        "precision": 0.7626119785897092,
+        "recall": 0.7563318777292577,
+        "f1-score": 0.7538825124956352,
+        "support": 1145.0
+    }
+}

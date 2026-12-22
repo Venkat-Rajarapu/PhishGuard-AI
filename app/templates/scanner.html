@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>URL Scanner | PhishGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/scanner.css') }}">
+
+    <script src="{{ url_for('static', filename='js/scanner.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand">
+        <span class="brand-icon">⬡</span>
+        <span>PhishGuard <strong>AI</strong></span>
+    </a>
+
+    <nav class="navigation">
+        <a href="/">Dashboard</a>
+        <a href="/scanner" class="active">URL Scanner</a>
+        <a href="/history">Scan History</a>
+        <a href="/about">About Platform</a>
+    </nav>
+
+    <button type="button" id="themeToggle" class="theme-button">
+        ◐ <span>Dark mode</span>
+    </button>
+</header>
+
+
+<main class="page-container">
+
+    <!-- PAGE INTRO -->
+    <section class="page-heading">
+        <div>
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                THREAT INTELLIGENCE / URL ANALYSIS
+            </div>
+
+            <h1>Website Security Scanner</h1>
+
+            <p>
+                Analyze suspicious URLs using machine-learning-based
+                phishing detection and URL feature analysis.
+            </p>
+        </div>
+
+        <div class="heading-badge">
+            <span class="shield-icon">⬡</span>
+            <div>
+                <strong>AI-Powered Analysis</strong>
+                <small>URL-based prediction</small>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SCANNER WORKSPACE -->
+    <section class="scanner-workspace">
+
+        <div class="workspace-header">
+            <div>
+                <span class="section-label">SCAN WORKSPACE</span>
+                <h2>Analyze a Website</h2>
+                <p>Enter a URL to check its potential security risk.</p>
+            </div>
+
+            <span class="live-indicator">
+                <span></span> Scanner Ready
+            </span>
+        </div>
+
+        <form id="scannerForm">
+
+            <label for="urlInput">Website URL</label>
+
+            <div class="url-input-wrapper">
+
+                <span class="url-icon">↗</span>
+
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com"
+                    maxlength="2048"
+                    autocomplete="url"
+                    required
+                >
+
+                <button type="submit" id="scanButton">
+                    <span>⌕</span>
+                    Scan Website
+                </button>
+
+            </div>
+
+            <div class="input-footer">
+                <span>↳ HTTPS recommended</span>
+                <span>Maximum URL length: 2048 characters</span>
+            </div>
+
+        </form>
+
+        <div id="scannerMessage" class="scanner-message"
+             role="alert" hidden></div>
+
+        <div class="security-notice">
+            <span>ⓘ</span>
+            <p>
+                Analysis is based on URL characteristics.
+                This scanner does not guarantee that a website is safe.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- LOADING STATE -->
+    <section id="loadingPanel" class="loading-panel" role="status" hidden>
+
+        <div class="scanner-animation">
+            <div class="scanner-ring"></div>
+            <div class="scanner-ring ring-two"></div>
+            <span>⬡</span>
+        </div>
+
+        <h2>Analyzing Website</h2>
+
+        <p>
+            Your URL is being processed by the phishing detection model.
+        </p>
+
+        <div class="loading-progress">
+            <div></div>
+        </div>
+
+        <span class="loading-caption">Processing URL characteristics...</span>
+
+    </section>
+
+
+    <!-- RESULTS -->
+    <section id="resultPanel" hidden>
+
+        <div class="results-heading">
+            <div>
+                <span class="section-label">ANALYSIS REPORT</span>
+                <h2>Scan Results</h2>
+                <p>Prediction and extracted URL characteristics.</p>
+            </div>
+
+            <span id="scanId" class="scan-id"></span>
+        </div>
+
+
+        <!-- CLASSIFICATION -->
+        <div id="classificationCard" class="verdict">
+
+            <div class="verdict-content">
+                <span class="section-label">DETECTION RESULT</span>
+
+                <h2 id="classificationText">--</h2>
+
+                <p id="classificationDescription"></p>
+            </div>
+
+            <div id="classificationIcon"
+                 class="classification-icon"
+                 aria-hidden="true"></div>
+
+        </div>
+
+
+        <!-- PROBABILITY METRICS -->
+        <div class="result-grid">
+
+            <div class="result-card phishing-card">
+
+                <div class="result-card-header">
+                    <span class="metric-icon danger-icon">!</span>
+                    <span>Phishing Probability</span>
+                </div>
+
+                <strong id="phishingScore">--</strong>
+
+                <div class="track">
+                    <div id="phishingBar" class="fill"></div>
+                </div>
+
+                <small>Probability of phishing characteristics</small>
+
+            </div>
+
+
+            <div class="result-card legitimate-card">
+
+                <div class="result-card-header">
+                    <span class="metric-icon success-icon">✓</span>
+                    <span>Legitimate Probability</span>
+                </div>
+
+                <strong id="legitimateScore">--</strong>
+
+                <div class="track">
+                    <div id="legitimateBar" class="fill"></div>
+                </div>
+
+                <small>Probability of legitimate characteristics</small>
+
+            </div>
+
+
+            <div class="result-card risk-card">
+
+                <div class="result-card-header">
+                    <span class="metric-icon warning-icon">◇</span>
+                    <span>Assessed Risk Level</span>
+                </div>
+
+                <strong id="riskLevel">--</strong>
+
+                <small>Risk category returned by the model</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEATURE ANALYSIS -->
+        <div class="analysis-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-label">TECHNICAL ANALYSIS</span>
+                    <h3>Extracted URL Features</h3>
+                    <p>Characteristics identified from the submitted URL.</p>
+                </div>
+
+                <span id="featureCount" class="feature-counter">0 / 8</span>
+            </div>
+
+            <div id="featureList" class="feature-grid"></div>
+
+            <p id="unavailableFeatures" class="feature-note"></p>
+
+        </div>
+
+
+        <!-- PREDICTION NOTE -->
+        <div class="prediction-notice">
+            <span class="notice-icon">ⓘ</span>
+
+            <div>
+                <strong>Prediction Information</strong>
+                <p id="predictionNote"></p>
+            </div>
+        </div>
+
+
+        <!-- ACTIONS -->
+        <div class="result-actions">
+
+            <button type="button" id="newScanButton" class="primary-action">
+                + Scan Another URL
+            </button>
+
+            <a href="/history" class="secondary-action">
+                View Scan History →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURE GUIDE -->
+    <section class="guide-panel">
+
+        <div class="guide-heading">
+            <div>
+                <span class="section-label">UNDERSTANDING THE ANALYSIS</span>
+                <h3>What Does the Scanner Check?</h3>
+                <p>Learn about the eight URL characteristics used in this analysis.</p>
+            </div>
+        </div>
+
+        <details>
+            <summary>
+                Explore the 8 URL security features
+                <span>+</span>
+            </summary>
+
+            <div id="featureGuide" class="feature-grid guide-grid"></div>
+
+            <p class="guide-note">
+                These are general feature definitions.
+                The application does not report how much each feature
+                influenced an individual prediction.
+            </p>
+        </details>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <span>PhishGuard AI</span>
+    <span>Machine Learning Based Phishing Detection</span>
+</footer>
+
+</body>
+</html>

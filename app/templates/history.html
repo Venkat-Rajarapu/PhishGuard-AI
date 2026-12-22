@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}Scan History | PhishGuard AI{% endblock %}
+{% block page_heading %}Scan History{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRO -->
+<section class="history-intro">
+
+    <div>
+        <span class="history-eyebrow">SECURITY ACTIVITY / RECORDS</span>
+
+        <h1>Scan History</h1>
+
+        <p>
+            Track, review and manage your previously analyzed websites
+            and their phishing detection results.
+        </p>
+    </div>
+
+    <div class="history-intro-icon">
+        <span>◷</span>
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stats-grid history-stats">
+
+    <div class="stat-card history-stat-card">
+
+        <div class="history-stat-top">
+            <span class="stat-label">Total Scans</span>
+            <span class="history-stat-icon blue">◷</span>
+        </div>
+
+        <div class="stat-value" id="totalScans">0</div>
+
+        <span class="history-stat-caption">Recorded website analyses</span>
+
+    </div>
+
+
+    <div class="stat-card history-stat-card">
+
+        <div class="history-stat-top">
+            <span class="stat-label">Phishing Detections</span>
+            <span class="history-stat-icon red">!</span>
+        </div>
+
+        <div class="stat-value" id="phishingScans">0</div>
+
+        <span class="history-stat-caption">URLs classified as phishing</span>
+
+    </div>
+
+
+    <div class="stat-card history-stat-card">
+
+        <div class="history-stat-top">
+            <span class="stat-label">Legitimate Websites</span>
+            <span class="history-stat-icon green">✓</span>
+        </div>
+
+        <div class="stat-value" id="legitimateScans">0</div>
+
+        <span class="history-stat-caption">URLs classified as legitimate</span>
+
+    </div>
+
+</section>
+
+
+<!-- HISTORY TABLE -->
+<section class="content-card history-main-card">
+
+    <div class="history-section-header">
+
+        <div>
+            <span class="history-eyebrow">ANALYSIS DATABASE</span>
+
+            <h2>Previous Website Scans</h2>
+
+            <p>
+                Review previous predictions, risk classifications
+                and detailed scan reports.
+            </p>
+        </div>
+
+        <div class="header-actions">
+
+            <button
+                class="btn btn-secondary"
+                id="exportCsvBtn"
+                type="button">
+
+                ↓ Export CSV
+
+            </button>
+
+            <button
+                class="btn btn-primary"
+                id="newScanBtn"
+                type="button">
+
+                + New Scan
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FILTERS -->
+    <div class="history-toolbar">
+
+        <div class="history-search">
+
+            <span>⌕</span>
+
+            <input
+                type="search"
+                id="historySearch"
+                placeholder="Search website URL..."
+                aria-label="Search by URL">
+
+        </div>
+
+
+        <select id="classFilter" aria-label="Classification">
+
+            <option value="">All classifications</option>
+            <option>Phishing</option>
+            <option>Legitimate</option>
+
+        </select>
+
+
+        <select id="riskFilter" aria-label="Risk level">
+
+            <option value="">All risk levels</option>
+            <option>Low</option>
+            <option>Moderate</option>
+            <option>High</option>
+            <option>Critical</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+        <table class="data-table history-table">
+
+            <thead>
+
+                <tr>
+                    <th>Scan ID</th>
+                    <th>Website URL</th>
+                    <th>Classification</th>
+                    <th>Phishing Score</th>
+                    <th>Risk Level</th>
+                    <th>Scan Date</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody id="historyTableBody">
+
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        Loading scan history...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- MESSAGE -->
+    <div id="historyMessage" class="history-message" role="status" aria-live="polite"></div>
+
+
+    <div class="history-table-footer">
+
+        <span>PhishGuard AI · Scan Records</span>
+
+        <span>Data retrieved from your scan database</span>
+
+    </div>
+
+</section>
+
+
+<!-- SCAN DETAILS MODAL -->
+<div id="historyDetailsModal" class="modal-overlay is-hidden">
+
+    <div
+        class="modal-content history-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Scan details">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="history-eyebrow">ANALYSIS REPORT</span>
+                <h2>Scan Details</h2>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeHistoryModal"
+                aria-label="Close">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <div id="historyDetailsContent"></div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/history.js') }}" defer></script>
+
+<script src="{{ url_for('static', filename='js/history-filters.js') }}" defer></script>
+
+{% endblock %}

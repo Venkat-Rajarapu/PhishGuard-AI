@@ -1,0 +1,15 @@
+{
+    "project": "AI-Based Phishing Website Detection",
+    "training_records": 4576,
+    "testing_records": 1145,
+    "features": 30,
+    "models_trained": [
+        "Random Forest",
+        "XGBoost",
+        "SVM",
+        "Gradient Boosting"
+    ],
+    "best_model": "XGBoost",
+    "selection_metric": "F1_Score",
+    "completed_at": "2026-12-22T00:17:47.002304"
+}

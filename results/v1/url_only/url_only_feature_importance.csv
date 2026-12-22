@@ -1,0 +1,9 @@
+Feature,Importance
+Prefix_Suffix,0.8518988
+having_Sub_Domain,0.08390034
+Shortining_Service,0.013333262
+having_IP_Address,0.012599163
+URL_Length,0.011975171
+double_slash_redirecting,0.01078057
+HTTPS_token,0.007856171
+having_At_Symbol,0.0076565295

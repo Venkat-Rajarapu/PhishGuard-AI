@@ -1,0 +1,6 @@
+{
+    "best_model": "XGBoost",
+    "model_path": "models\\xgboost.joblib",
+    "selection_metric": "F1_Score",
+    "selection_date": "2026-12-22T00:17:47.001663"
+}

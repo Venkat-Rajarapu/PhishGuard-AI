@@ -1,0 +1,2 @@
+model,feature_count,training_records,testing_records,accuracy,precision,phishing_recall,f1_score,roc_auc
+XGBoost URL-only,8,4576,1145,0.7563318777292577,0.7267441860465116,0.8460236886632826,0.7818608287724785,0.8170435595301362

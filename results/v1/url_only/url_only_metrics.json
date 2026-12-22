@@ -1,0 +1,11 @@
+{
+    "model": "XGBoost URL-only",
+    "feature_count": 8,
+    "training_records": 4576,
+    "testing_records": 1145,
+    "accuracy": 0.7563318777292577,
+    "precision": 0.7267441860465116,
+    "phishing_recall": 0.8460236886632826,
+    "f1_score": 0.7818608287724785,
+    "roc_auc": 0.8170435595301362
+}

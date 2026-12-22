@@ -1,0 +1,8 @@
+-r requirements.txt
+
+# Data preprocessing
+scipy==1.18.1
+
+# Data visualization
+matplotlib==3.11.2
+seaborn==0.13.2

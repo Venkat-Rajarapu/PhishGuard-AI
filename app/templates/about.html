@@ -1,0 +1,597 @@
+{% extends "base.html" %}
+
+{% block title %}About PhishGuard AI | Platform Intelligence{% endblock %}
+
+{% block page_heading %}Platform Intelligence{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="about-hero-new">
+
+    <div class="about-hero-content">
+
+        <div class="about-status">
+            <span class="status-pulse"></span>
+            CYBERSECURITY INTELLIGENCE PLATFORM
+        </div>
+
+        <h1>
+            Understanding threats.<br>
+            <span>Securing digital trust.</span>
+        </h1>
+
+        <p>
+            PhishGuard AI is a machine-learning-based phishing website
+            detection platform designed to identify potentially malicious
+            URLs through automated feature extraction and intelligent
+            classification.
+        </p>
+
+        <div class="about-hero-actions">
+            <a href="/scanner" class="about-primary-btn">
+                Explore URL Scanner →
+            </a>
+
+            <a href="#detection-process" class="about-secondary-btn">
+                Explore Technology
+            </a>
+        </div>
+
+    </div>
+
+    <div class="about-hero-visual">
+
+        <div class="security-orbit orbit-one"></div>
+        <div class="security-orbit orbit-two"></div>
+
+        <div class="security-core">
+            <div class="security-shield">⬡</div>
+            <span>AI</span>
+            <small>THREAT ANALYSIS</small>
+        </div>
+
+        <div class="orbit-node node-one">URL</div>
+        <div class="orbit-node node-two">ML</div>
+        <div class="orbit-node node-three">SEC</div>
+
+    </div>
+
+</section>
+
+
+<!-- PLATFORM OVERVIEW -->
+<section class="about-overview">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">PLATFORM OVERVIEW</span>
+            <h2>PhishGuard at a glance</h2>
+            <p>Key information about the detection platform.</p>
+        </div>
+    </div>
+
+    <div class="about-overview-grid">
+
+        <article class="overview-card">
+            <div class="overview-icon">◈</div>
+            <span>Original dataset</span>
+            <strong>11,055</strong>
+            <small>UCI dataset records</small>
+        </article>
+
+        <article class="overview-card">
+            <div class="overview-icon">⌘</div>
+            <span>Dataset features</span>
+            <strong>30</strong>
+            <small>Original URL-related features</small>
+        </article>
+
+        <article class="overview-card">
+            <div class="overview-icon">⚙</div>
+            <span>Live extraction</span>
+            <strong>08</strong>
+            <small>URL-derived features</small>
+        </article>
+
+        <article class="overview-card">
+            <div class="overview-icon">◉</div>
+            <span>ML algorithm</span>
+            <strong>XGBoost</strong>
+            <small>Gradient boosting classifier</small>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- DETECTION PROCESS -->
+<section class="about-section-block" id="detection-process">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">DETECTION WORKFLOW</span>
+            <h2>How PhishGuard AI works</h2>
+            <p>
+                From URL submission to intelligent classification,
+                understand the complete detection process.
+            </p>
+        </div>
+    </div>
+
+    <div class="workflow-container">
+
+        <article class="workflow-step">
+            <div class="workflow-number">01</div>
+            <div class="workflow-icon">↗</div>
+            <h3>URL Submission</h3>
+            <p>
+                The user submits a website URL through the
+                PhishGuard AI scanner.
+            </p>
+            <span>INPUT</span>
+        </article>
+
+        <div class="workflow-connector">→</div>
+
+        <article class="workflow-step">
+            <div class="workflow-number">02</div>
+            <div class="workflow-icon">⌕</div>
+            <h3>Feature Extraction</h3>
+            <p>
+                Eight URL-derived characteristics are extracted
+                and transformed into model input.
+            </p>
+            <span>PROCESSING</span>
+        </article>
+
+        <div class="workflow-connector">→</div>
+
+        <article class="workflow-step">
+            <div class="workflow-number">03</div>
+            <div class="workflow-icon">◈</div>
+            <h3>ML Classification</h3>
+            <p>
+                The live XGBoost model evaluates the extracted
+                characteristics and generates prediction scores.
+            </p>
+            <span>INTELLIGENCE</span>
+        </article>
+
+        <div class="workflow-connector">→</div>
+
+        <article class="workflow-step">
+            <div class="workflow-number">04</div>
+            <div class="workflow-icon">✓</div>
+            <h3>Scan Results</h3>
+            <p>
+                Classification, risk category, extracted features
+                and explanation are presented to the user.
+            </p>
+            <span>OUTPUT</span>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- DATASET ANALYTICS -->
+<section class="about-section-block">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">DATA INTELLIGENCE</span>
+            <h2>Understanding the dataset</h2>
+            <p>
+                An overview of the dataset used for model development
+                and experimentation.
+            </p>
+        </div>
+    </div>
+
+    <div class="about-analytics-grid">
+
+        <article class="analytics-card">
+
+            <div class="analytics-card-heading">
+                <div>
+                    <h3>Dataset preparation</h3>
+                    <p>UCI Phishing Websites dataset</p>
+                </div>
+
+                <span class="analytics-tag">DATASET</span>
+            </div>
+
+            <div class="dataset-chart-wrapper">
+                <canvas id="datasetChart"></canvas>
+            </div>
+
+            <div class="dataset-legend">
+
+                <div>
+                    <span class="legend-dot retained"></span>
+                    Retained records
+                    <strong>5,721</strong>
+                </div>
+
+                <div>
+                    <span class="legend-dot excluded"></span>
+                    Excluded records
+                    <strong>5,334</strong>
+                </div>
+
+            </div>
+
+            <div class="analytics-note">
+                Records were excluded during preprocessing,
+                including duplicate and ambiguous records.
+            </div>
+
+        </article>
+
+
+        <article class="analytics-card">
+
+            <div class="analytics-card-heading">
+                <div>
+                    <h3>Feature utilization</h3>
+                    <p>Offline model vs live scanner</p>
+                </div>
+
+                <span class="analytics-tag">FEATURES</span>
+            </div>
+
+            <div class="feature-comparison">
+
+                <div class="feature-comparison-row">
+
+                    <div class="feature-label">
+                        <span>Offline experimental model</span>
+                        <strong>30 / 30</strong>
+                    </div>
+
+                    <div class="feature-progress">
+                        <div style="width:100%"></div>
+                    </div>
+
+                </div>
+
+                <div class="feature-comparison-row">
+
+                    <div class="feature-label">
+                        <span>Live URL scanner</span>
+                        <strong>8 / 30</strong>
+                    </div>
+
+                    <div class="feature-progress">
+                        <div style="width:26.67%"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="feature-info-box">
+                <strong>Important distinction</strong>
+
+                <p>
+                    The offline experimental model uses 30 dataset
+                    features. The deployed URL scanner uses a
+                    separate eight-feature XGBoost model.
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- MODEL PERFORMANCE -->
+<section class="about-section-block">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">MODEL EVALUATION</span>
+            <h2>Machine learning performance</h2>
+            <p>
+                Comparison of experimental model evaluation
+                and the live scanner model.
+            </p>
+        </div>
+    </div>
+
+    <div class="performance-warning">
+        <span>ⓘ</span>
+        <p>
+            These are experimental held-out evaluation results.
+            The 30-feature model is not the model used by the
+            live scanner.
+        </p>
+    </div>
+
+    <article class="analytics-card performance-card">
+
+        <div class="analytics-card-heading">
+            <div>
+                <h3>Model performance comparison</h3>
+                <p>Evaluation metrics (%)</p>
+            </div>
+
+            <span class="analytics-tag">XGBOOST</span>
+        </div>
+
+        <div class="performance-chart-wrapper">
+            <canvas id="performanceChart"></canvas>
+        </div>
+
+        <div class="chart-legend">
+
+            <span>
+                <i class="legend-dot offline"></i>
+                30-feature offline model
+            </span>
+
+            <span>
+                <i class="legend-dot live"></i>
+                8-feature live model
+            </span>
+
+        </div>
+
+    </article>
+
+    <div class="metrics-summary-grid">
+
+        <article class="metric-summary">
+            <span>Offline accuracy</span>
+            <strong>96.86%</strong>
+            <small>30-feature model</small>
+        </article>
+
+        <article class="metric-summary">
+            <span>Live accuracy</span>
+            <strong>75.63%</strong>
+            <small>8-feature model</small>
+        </article>
+
+        <article class="metric-summary">
+            <span>Live phishing recall</span>
+            <strong>84.60%</strong>
+            <small>8-feature model</small>
+        </article>
+
+        <article class="metric-summary">
+            <span>Live ROC-AUC</span>
+            <strong>81.70%</strong>
+            <small>8-feature model</small>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY STACK -->
+<section class="about-section-block">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">TECHNOLOGY ECOSYSTEM</span>
+            <h2>Built with modern technologies</h2>
+            <p>
+                Technologies powering the PhishGuard AI platform.
+            </p>
+        </div>
+    </div>
+
+    <div class="technology-grid">
+
+        <article class="technology-card">
+            <div class="technology-symbol">Py</div>
+            <h3>Python</h3>
+            <p>Core programming language</p>
+            <span>BACKEND</span>
+        </article>
+
+        <article class="technology-card">
+            <div class="technology-symbol">Fl</div>
+            <h3>Flask</h3>
+            <p>Application backend and routing</p>
+            <span>FRAMEWORK</span>
+        </article>
+
+        <article class="technology-card">
+            <div class="technology-symbol">XG</div>
+            <h3>XGBoost</h3>
+            <p>URL classification model</p>
+            <span>MACHINE LEARNING</span>
+        </article>
+
+        <article class="technology-card">
+            <div class="technology-symbol">Sk</div>
+            <h3>Scikit-learn</h3>
+            <p>Model evaluation and preprocessing</p>
+            <span>ML TOOLKIT</span>
+        </article>
+
+        <article class="technology-card">
+            <div class="technology-symbol">DB</div>
+            <h3>SQLite</h3>
+            <p>Scan history persistence</p>
+            <span>DATABASE</span>
+        </article>
+
+        <article class="technology-card">
+            <div class="technology-symbol">JS</div>
+            <h3>JavaScript</h3>
+            <p>Interactive application interface</p>
+            <span>FRONTEND</span>
+        </article>
+
+        <article class="technology-card">
+            <div class="technology-symbol">HT</div>
+            <h3>HTML5 & CSS3</h3>
+            <p>Responsive user interface</p>
+            <span>FRONTEND</span>
+        </article>
+
+        <article class="technology-card">
+            <div class="technology-symbol">CH</div>
+            <h3>Chart.js</h3>
+            <p>Interactive analytical visualizations</p>
+            <span>VISUALIZATION</span>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- PLATFORM CAPABILITIES -->
+<section class="about-section-block">
+
+    <div class="about-section-heading">
+        <div>
+            <span class="section-kicker">PLATFORM CAPABILITIES</span>
+            <h2>What PhishGuard AI provides</h2>
+            <p>Core capabilities available within the application.</p>
+        </div>
+    </div>
+
+    <div class="capabilities-grid">
+
+        <article class="capability-card">
+            <span>01</span>
+            <div>
+                <h3>Intelligent URL Scanning</h3>
+                <p>
+                    Analyze submitted website URLs using
+                    an eight-feature machine learning model.
+                </p>
+            </div>
+        </article>
+
+        <article class="capability-card">
+            <span>02</span>
+            <div>
+                <h3>Prediction Analysis</h3>
+                <p>
+                    View phishing and legitimate prediction
+                    scores with classification results.
+                </p>
+            </div>
+        </article>
+
+        <article class="capability-card">
+            <span>03</span>
+            <div>
+                <h3>Risk Assessment</h3>
+                <p>
+                    Understand the assigned Low, Moderate,
+                    High or Critical heuristic risk category.
+                </p>
+            </div>
+        </article>
+
+        <article class="capability-card">
+            <span>04</span>
+            <div>
+                <h3>Scan History</h3>
+                <p>
+                    Review previously scanned URLs and
+                    access individual scan information.
+                </p>
+            </div>
+        </article>
+
+        <article class="capability-card">
+            <span>05</span>
+            <div>
+                <h3>Analytical Dashboard</h3>
+                <p>
+                    Visualize scan statistics, classification
+                    distributions and risk distributions.
+                </p>
+            </div>
+        </article>
+
+        <article class="capability-card">
+            <span>06</span>
+            <div>
+                <h3>Transparent Results</h3>
+                <p>
+                    Inspect extracted URL characteristics
+                    and the explanation associated with a scan.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- LIMITATIONS -->
+<section class="about-limitations">
+
+    <div class="limitations-icon">ⓘ</div>
+
+    <div>
+        <span class="section-kicker">IMPORTANT INFORMATION</span>
+
+        <h2>Understanding detection limitations</h2>
+
+        <p>
+            PhishGuard AI is an experimental machine learning
+            research platform. Its predictions are based on
+            extracted URL characteristics and the trained model.
+            It does not guarantee that a website is safe or malicious.
+        </p>
+
+        <p>
+            A legitimate classification should not be treated
+            as proof of website security. Always verify suspicious
+            links before entering credentials or personal information.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- FOOTER CTA -->
+<section class="about-final-cta">
+
+    <div>
+        <span>PHISHING AWARENESS STARTS HERE</span>
+        <h2>Ready to analyze a website?</h2>
+        <p>
+            Explore the PhishGuard AI scanner and examine
+            website URLs using machine learning.
+        </p>
+    </div>
+
+    <a href="/scanner">
+        Launch URL Scanner →
+    </a>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+
+{% endblock %}

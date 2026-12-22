@@ -1,0 +1,15 @@
+{
+    "evaluation_records": 1145,
+    "models_evaluated": [
+        "Random Forest",
+        "XGBoost",
+        "SVM",
+        "Gradient Boosting"
+    ],
+    "best_model": "XGBoost",
+    "best_accuracy": 0.9685589519650655,
+    "best_precision": 0.9727427597955707,
+    "best_recall": 0.9661590524534687,
+    "best_f1_score": 0.969439728353141,
+    "best_roc_auc": 0.995662983256672
+}
